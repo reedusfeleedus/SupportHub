@@ -1,0 +1,150 @@
+\chapter{Specifications}
+\label{chap:specifications}
+
+\section{Functional specifications}
+\label{sect:functional-specifications}
+\begin{flushleft}
+The University Helpdesk Ticketing System provides a long list of practical and convenient features tailored specifically to streamline technical support operations across various university departments. Each feature directly supports the objectives of the project, enhancing support efficiency, transparent and accurate communication, and proper resource allocation. All of the features listed below have been successfully implemented within the application.
+\end{flushleft}
+\subsection{User Authentication and Role-Based Access}
+\begin{flushleft}
+The system implements a secure authentication framework with role-based access control on the login page itself:
+\begin{itemize}
+    \item \textbf{User Registration}: Students and staff can create accounts with email verification to ensure authentic users and reduce bots.
+    \item \textbf{Role Based Authorization}: 3 distinct user roles exist- student, staff and admin. Each has their own interfaces and permissions. 
+    \item \textbf{Secure Login and Password Management}: Implementation of a password based login system and an option to reset password using the email verification system in the settings option on each respective dashboard along with protection against unauthorized access allows the system to be secure and reliable.
+\end{itemize}
+These features and specifications support our aim of providing a safe and secure access level appropriate to each stakeholder's relevant usage.
+\end{flushleft}
+
+\subsection{Ticket Management System}
+\begin{flushleft}
+The system’s core functionality manages each stage of a ticket’s lifecycle for all stakeholders.:
+\begin{itemize}
+    \item \textbf{Ticket Creation}: Students can easily submit a new ticket using the dashboard by filling in the relevant required details in the ticket submission form.
+    \item \textbf{Email-to-Ticket Conversion}: The system automatically converts relevant emails received to the departmental inbox from a registered student into a ticket allowing for multi channel support reception.
+    \item \textbf{Status Tracking}: Allows students to view the status of their tickets in real time with color coded labels on the dashboard.
+    \item \textbf{Departmental Routing}:Auto routing of tickets to the relevant department using the ticket categorization information when submitting the ticket.
+\end{itemize}
+These features and specifications support our aim of building a centralized request management system assisting in streamlining support operations at the university.
+\end{flushleft}
+
+\subsection{Automatic Assignment and Load Balancing}
+\begin{flushleft}
+The system has an intelligent staff workload management feature which can be viewed on staff dashboard when multiple tickets are submitted:
+\begin{itemize}
+    \item \textbf{Smart Assignment Algorithm}: System automatically assigns the newest ticket to a staff member based on the workload of each staff member currently and the department.
+    \item \textbf{Load Balancing}: The system distributes tickets within the department in the fairest and most equitable way possible to ensure balanced workload across the department.
+    \item \textbf{Manual Assignment Override}: An option available to the admin to manually reassign tickets when necessary or in case of a load balancing system failure.
+\end{itemize}
+These features and specification support resource optimization by ensuring efficient allocation of support personnel within the departments.
+\end{flushleft}
+
+\subsection{Communication and Messaging}
+\begin{flushleft}
+The platform supports seamless and responsive communication between student and staff to reduce the unknowns and resolve issues quickly:
+\begin{itemize}
+    \item \textbf{Threaded Conversations}: System displays the conversations regarding each ticket in a chronological manner keeping clean and easy to read records of every conversation. These can be accessed when individual ticket details are viewed.
+    \item \textbf{Email Notifications}: The system automatically informs the student of any changes to their ticket status or a new message from the staff via email notifications sent to the registered email of the student.
+    \item \textbf{Reminder System}: Notifies students of unanswered tickets via email follow ups to ensure no tickets are left unresolved or no messages are left unread.
+    \end{itemize}
+These features and specifications enhance communication transparency by providing clear audit trails of all support interactions.
+\end{flushleft}
+
+\subsection{AI-Assisted Response Generation}
+\begin{flushleft}
+The platform supports integrated AI generation of context based responses to improve staff efficiency and response quality:
+\begin{itemize}
+    \item \textbf{AI Response Generation}: AWS Lambda integration to generate response templates that are aware of the context surrounding the ticket. This can be accessed by a button that states 'Generate AI Response' when responding to a message in the messaging section in ticket details.
+    \item \textbf{Staff Review Interface}: Interface for the staff to review, edit or reject AI suggestion before approving and sending it. 
+    \item \textbf{Continuous Learning}: System improves response suggestions in the long run on the basis of which responses are used and which aren't.
+    \end{itemize}
+These features and specifications enhances the efficiency of the department staff, allowing them to handle more tickets with consistent quality at a faster rate.
+\end{flushleft}
+
+\subsection{Analytics and Reporting}
+\begin{flushleft}
+The platform provides stakeholders with comprehensive insights in the form of user friendly dashboards to allow for data-driven decision making:
+\begin{itemize}
+    \item \textbf{Performance Dashboard}: Platform provides real time metrics on statistics like ticket volumes, resolution rates, response times, and staff performance.
+    \item \textbf{Department Analysis}: System provides a breakdown of support issues sorted by department in order to identify patterns and improve upon them.
+    \item \textbf{Customer Satisfaction Tracking}: System collects, tracks and analyzes student ratings and feedback to uphold platform quality.
+    \item \textbf{Export Functionality}: Users can export ticket data and performance metrics for extended analysis in the form of a CSV file.
+    \end{itemize}
+These features and specifications provide actionable data to to improve resource allocation optimization and make the department more efficient in general.
+\end{flushleft}
+
+\subsection{Announcement Management}
+\begin{flushleft}
+The platform provides stakeholders with a feature to facilitate system-wide and departmental communication:
+\begin{itemize}
+    \item \textbf{Targeted Announcements}: Admin can create announcements specifically for a department or all users.
+    \item \textbf{Visibility Control}: System provides time based visibility settings for announcements.
+    \item \textbf{Priority Indication}: A visual differentiation of announcements exists in the platform according to importance.
+    \end{itemize}
+This specification enhances communication transparency across the university support ecosystem.
+\end{flushleft}
+\section{Non-functional specifications}
+\label{sect:non-functional-specifications}
+\begin{flushleft}
+The following non-functional specifications ensure the system performs reliably, securely, and efficiently:
+\end{flushleft}
+
+\subsection{Security and Privacy}
+\begin{flushleft}
+As a platform handling student data and sensitive information security was the most critical non functional requirement of the application:
+\begin{itemize}
+    \item \textbf{Role Based Access Control}: The system has strictly implemented permissions based on user roles.
+    \item \textbf{Authentication Security}: System has implemented Django's authentication framework with password hashing to handle accounts and sensitive data more securely.
+    \item \textbf{CSRF Protection}: The platform has protection built against cross site request forgery attacks.
+    \item \textbf{Secure Communication}: We have added a TLS encryption for all data transmissions on the platform to keep it airtight.
+    \item \textbf{Privacy Compliance}: Our platform handles all user data compliant in accordance with privacy regulations.
+    \end{itemize}
+\end{flushleft}
+
+\subsection{Reliability and Availability}
+\begin{flushleft}
+This specification is essential to maintain consistent support operations for the platform in the future.:
+\begin{itemize}
+    \item \textbf{Email Processing Reliability}: The system features a fault-tolerant design for email processing with error handling and logging.
+    \item \textbf{Job Scheduling System}: The system includes a reliable background task processing for email fetching and notification sending.
+    \item \textbf{Error Handling}: Code features comprehensive error handling to prevent system crashes.
+    \item \textbf{Cloud Deployment}: We hosted the platform for public use on pythonanywhere.com to ensure reliable access and accommodate server load for a reliable experience.
+    \end{itemize}
+\end{flushleft}
+
+\subsection{Usability and Accessibility}
+\begin{flushleft}
+This is an essential specification for ensuring widespread adoption:
+\begin{itemize}
+    \item \textbf{Responsive Design}: The system features a Bootstrap-based interface that works across devices of different screen sizes.
+    \item \textbf{Intuitive Navigation}:We have ensured clearly labeled navigation with role-appropriate dashboard views.
+    \item \textbf{Visual Status Indicators}: The app includes color-coded status badges and progress indicators.
+    \item \textbf{Form Validation}: Code includes client-side and server-side validation with clear error messages to make sure the system is sharp.
+    \end{itemize}
+\end{flushleft}
+
+\subsection{Performance and Scalability}
+\begin{flushleft}
+This is very important feature, especially since the application will be supporting thousands of students across the university:
+\begin{itemize}
+    \item \textbf{Efficient Database Queries}: We have optimized data retrieval on our platform with appropriate indexing to reduce load times.
+    \item \textbf{Pagination}: We have implemented pagination for large data sets to handle them more effectively.
+    \item \textbf{Background Processing}: Asynchronous handling of email processing and notifications to make the system more efficient.
+    \item \textbf{Caching Strategy}: The system strategically uses Django's caching framework to reduce database load.
+    \end{itemize}
+\end{flushleft}
+
+\subsection{Maintainability and Extensibility}
+\begin{flushleft}
+In order to support the long term evolution of this application we have the following specifications:
+\begin{itemize}
+    \item \textbf{Modular Architecture}: Clear separation of concerns with Django's app-based structure to reduce coupling.
+    \item \textbf{Consistent Coding Standards}: We have adhered to PEP 8 style guide for Python code.
+    \item \textbf{Comprehensive Testing}: We have written automated tests covering critical functionality to ensure the system is error proof.
+    \item \textbf{Documentation}: We have documented the functionality and working of complex functions and classes within the code.
+    \end{itemize}
+
+These non-functional specifications work together to create a robust, secure, and user-friendly platform that fulfills the project's core objectives of streamlining support operations, enhancing communication transparency, and optimizing resource allocation across the university ecosystem.
+\end{flushleft}
+

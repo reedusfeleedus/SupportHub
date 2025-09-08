@@ -1,0 +1,74 @@
+\chapter{Project management}
+\label{chap:project-management}
+
+\section{Approach}
+Our project utilized a hybrid Agile-Kanban methodology. This was a crucial decision based on the principles from the Agile Manifesto, specifically ``responding to change over following a plan'' and ``individuals and interactions over processes and tools'' (Beck et al., 2001). This gave us the flexibility to move fast and not waste time while maintaining structure. Due to the 10 week timeframe of the project and a well defined scope, Agile made most sense as it is based on the notion of delivering working software frequently (Schwaber \& Sutherland, 2020).
+
+Using Trello we were able to utilize Kanban which helped us visualize tasks and track progress according to Anderson's (2010) principles of workflow visualization and limiting work-in-progress. Roles were adopted by each team member on the basis of interest and expertise. We went ahead with a rotating leadership model, which was crucial during the crunch periods in the development cycle such as testing and deployment. The team believed in flexibility over fixed roles, allowing everyone to contribute to all areas, including frontend, backend, testing, and documentation.
+
+\section{Project Planning and Task Allocation}
+The project was broken down into major features like Student Dashboard, Staff Dashboard, Admin Dashboard, Email Functionality, Frontend and Design and Analytics. These features were added to a shared Trello board under a Kanban format. All the tasks were self organized between team members based on interest, past experience, and learning potential based on the self-organization of teams principle from Scrum framework (Schwaber \& Sutherland, 2020).
+
+We often worked in pairs to unblock one another and support each other's learning, similar to the pair programming practice in Extreme Programming (XP) methodology (Beck, 2000). For example, one team member taught fundamentals of AWS to others. During testing period the group broke down in pairs to handle specific testing portions. Our planning was dynamic and adjusted based on feedback and blocker issues. By the end of the project we have completed almost 90\% of our initially planned features with a main focus on core functionality over "nice-to-have" features.
+
+\section{Scheduling and Time Management}
+In the beginning we laid out a 10-week plan: 5 weeks for building, 1 week for testing, 1 week for polish and deployment, and the rest as a buffer. However, the actual schedule was affected by Ramadan, illness, and time zone issues. For a while during the middle of the project we struggled with regular meetings and synchronous work but we were soon able to mitigate this with the help of asynchronous communication, which clearly reflected Sutherland’s (2014) observations on distributed Scrum teams.
+
+Towards the final weeks we were granted a 2 week extension via a Mitigating Circumstances Form (MCF) that gave us some breathing room to track final features and bugs. Testing was one areas that was neglected in the early portions of the development cycle and only prioritized during the final couple of weeks after we received feedback. Our average task completion time significantly went down in the final 3 weeks of the development cycle compared to the beginning by approximately 50\% as we became more accustomed to the collaborative workflow and tech stack. For example, in the first three weeks, our average ticket completion time was 4-5 days, while in the final three weeks it decreased to 2-3 days. Key features like load balancing took 7 days in our initial planning but the team completed it in just 3 days during the final sprint.
+
+
+\section{Communication and Collaboration}
+We communicated primarily over WhatsApp and weekly (sometimes biweekly) Google Meet calls. While we didn't have a fixed meeting slot for every week due to everyone having different schedules, we were responsive on chat and planned well to accommodate everyone. We used Google Docs for documentation and shared Figma files for UI design.
+
+Our development cycle strongly followed Tuckman's (1965) stages of group development. We experienced a short ``storming'' phase during the second week when responsibilities were unclear and the project wasn't planned out completely, but we quickly moved into the ``norming'' through an emergency all-hands meeting where we clarified roles, defined project scope, set expectations for everyone and defined a definite structure and workflow. By the third week, we had reached the ``performing'' stage with high productivity and clear processes.
+
+Throughout the project team collaboration was the strongest aspect, with members stepping up and taking responsibility to unblock challenges for the team and provide support to each other. There was no major breakdown in communication, although we sometimes had delays due to differing availability. We maintained an average response time of under 3 hours for urgent queries in our WhatsApp group throughout the project.
+
+\section{Risk Management}
+Several risks were identified early on in the project, applying principles from the Project Management Body of Knowledge (PMBOK) risk management framework (PMI, 2017):
+\begin{itemize}
+    \item \textbf{Overambition:} Initially our feature list was way too large for our timeframe. We mitigated this by being concise and focused on first delivering an MVP and then iterating over the MVP to add nice-to-have features and other quality of life improvements. This strategy proved to be the right choice when we ran into issues with integrating the Email functionality that took 1 week more than we anticipated.
+    \item \textbf{API costs:} OpenAI had limitations on API calls and is quite expensive. To circumvent this we switched to AWS Lambda that has an extensive free tier and created mocks for testing and budgeted API calls. Our risk mitigation strategy kept API costs under \$50 total despite intensive development and testing.
+    \item \textbf{Team size:} With 8 developers and parallel tasks, merge conflicts and coordination were risky and new to almost all of us. We used GitHub branches and pull requests to minimize impact and keep track of everything. We experienced two significant merge conflicts during week 3 when integrating the authentication system with the item listing feature, requiring a 3-hour emergency debugging session.
+    \item \textbf{Time zones:} We spread across regions (UK, Kuwait, Qatar), which affected synchronous collaboration. We leaned into async updates to handle this, documenting key decisions for team members to review when online.
+    \item \textbf{Testing delays:} We postponed proper testing until the final week. This created bugs in production. When looking back, continuous testing should have been enforced, as advocated by the Continuous Integration principles (Fowler, 2006).
+\end{itemize}
+
+\section{Changes and Challenges}
+Our core approach towards building the app was steady: full-stack build with Django + Bootstrap and HTML, but we made several adjustments to ensure smooth sailing throughout the project:
+\begin{itemize}[leftmargin=1.5em]
+    \item Dropped some backend complexity (e.g., cloud database integration using Amazon S3 buckets) to focus on MVP.
+    \item Moved from Django REST Framework to vanilla Django for speed.
+    \item Several merge conflicts arose due to parallel development. These were resolved through extra syncs and better Git practices as the project went on.
+    \item Bugs during deployment, especially in authentication and file handling, took longer than expected to debug.
+\end{itemize}
+
+A concrete example of our adaptive approach was with the analytics dashboard. Initially we planned minor simple analytics available to be viewed by users in the settings page but over time we evolved it into a full fledged core functionality of the app to ensure the stakeholders have an extended functionality of efficient resource allocation and improved quality control of the system.
+
+\section{What Worked Well / What Didn't}
+What worked:
+\begin{itemize}
+    \item Flexible collaboration model—everyone learned and contributed across stacks.
+    \item Fast feature delivery through pair programming and shared responsibility.
+    \item Design and feedback loops were rapid and adaptive.
+\end{itemize}
+
+What didn't:
+\begin{itemize}
+    \item Testing was poorly integrated early on.
+    \item We didn't dedicate enough time to polish (e.g., styling, accessibility).
+    \item Deployment was handled too late, resulting in stress during final weeks.
+\end{itemize}
+
+The most successful implementation of our methodology was seen in the development of the authentication and login functionality. By using pair programming between our UI specialist and backend developer, we completed this feature in just 4 days (vs. the 7 days originally estimated) with fewer bugs than solo-developed features. Conversely, our login system suffered from the lack of early testing, requiring three rounds of bug fixes after initial deployment. Our experience shows that pair-programmed features had an average of 2 bugs reported post-deployment, compared to 7 bugs for features developed individually. The log in system specifically had only 1 critical bug, while the individually-developed email notification system required 9 bug fixes after initial deployment.
+
+\section{What We Would Do Differently}
+\begin{itemize}
+    \item Prioritize deployment earlier—get CI/CD running from week 2, following DevOps principles.
+    \item Integrate testing from the start, using unit and integration tests regularly as suggested by Test-Driven Development methodology (Beck, 2003).
+    \item Assign shared responsibility to key tasks (e.g., email, documentation) rather than rotating or assuming others would handle them.
+    \item Use short weekly retrospectives to reflect on blockers and adjust, aligning with Scrum's emphasis on inspection and adaptation (Schwaber \& Sutherland, 2020).
+\end{itemize}
+
+\section{Conclusion}
+The team grew tremendously in both technical and project management skills. Using a hybrid Agile-Kanban model helped us deliver iteratively while staying flexible. We learned how to communicate asynchronously, balance ambition with feasibility, and collaborate under pressure. Our ability to adapt to risk and challenge was one of the key factors in our eventual success. Our metrics show progressive improvement, with our final two weeks being 40\% more productive than our first three, demonstrating the value of the project management approaches we adopted.

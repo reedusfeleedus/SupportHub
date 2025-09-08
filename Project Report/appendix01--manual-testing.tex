@@ -1,0 +1,46 @@
+\chapter{Manual tests}
+\label{chap:manual-tests}
+
+\begin{longtable}{| p{.04\textwidth} | p{.40\textwidth} | p{.25\textwidth} | p{.18\textwidth} |} 
+\hline
+\# & Test script & Expected outcome & Outcome/date \\ \hline
+\endhead
+
+1 & 
+Login as a student. Access the dashboard. Resize browser window to mobile (320px-480px), tablet (768px-1024px), and desktop (1200px+) dimensions. &
+All elements remain visible and aligned. Tables become scrollable on mobile. Cards stack vertically on mobile. Navigation collapses into hamburger menu on smaller screens. & 
+Works as expected outcome./ 7th April
+\\ \hline
+
+2 & 
+Login as a student. Navigate to "Create Ticket" page. Submit the form with empty fields, partial fields, invalid data (e.g., short description), and valid data. &
+Form blocks submission with empty/invalid fields. Error messages show. Highlights for invalid inputs. Successful submission redirects to dashboard or ticket detail. &
+Shows an error message to highlight fields not filled. Successful submissions redirect to dashboard  with a message that ticket has been submitted./ 8th April
+\\ \hline
+
+3 & 
+Login as staff. Open a ticket detail. Click "Generate AI Response" and then "Use Response". Submit the message. &
+AI response is shown and copied into text area. Message sends successfully and appears in message thread. &
+AI response is shown but isn't automatically sent to student. There's an option to use AI response or not. Message sends and appears./ 8th April
+\\ \hline
+
+4 & 
+Login as a student. Open a closed ticket detail page. Select a star rating. Add feedback and submit. &
+Stars highlight on hover/click. Rating stays highlighted after click. Rating and comment save successfully. Success message displays. Page refreshes with new rating. &
+Works as expected outcome/ 8th April
+\\ \hline
+
+5 & 
+Login as student/staff. View dashboard ticket list. Click to sort by date column, reverse sort, and refresh page. &
+Initial sort is newest first. Clicking toggles between newest and oldest. Sort indicator updates. Sort order persists after refresh. &
+Works as expected outcome/ 8th April
+\\ \hline
+
+6 & 
+Login as staff. Go to ticket list. Use department and status filters individually and together. Clear filters. &
+Tickets filter based on selected criteria. Count indicators update. Clearing filters shows all tickets. &
+There isn't a filter option but rather an option to choose whether to show all departments/status tickets or staff's department and specific status./ 9th April
+\\ \hline
+
+
+\end{longtable}

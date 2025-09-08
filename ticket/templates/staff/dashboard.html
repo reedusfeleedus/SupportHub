@@ -1,0 +1,171 @@
+{% extends 'staff/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Welcome Card -->
+    <div class="card welcome-card mb-4 shadow-sm border-0">
+        <div class="card-body p-5 d-flex justify-content-between align-items-center flex-wrap">
+
+            <!-- Greeting & Ticket Count -->
+            <div>
+                <h3 id="greeting" class="gradient-text mb-3 fw-bold"></h3>
+
+                {% if assigned_tickets_count > 0 %}
+                    <p class="text-muted fs-6">
+                        You have <strong>{{ assigned_tickets_count }}</strong> assigned ticket{{ assigned_tickets_count|pluralize }}.
+                    </p>
+                {% else %}
+                    <p class="text-muted fs-6">
+                        <i class="bi bi-check-circle-fill me-2 text-success"></i>No assigned tickets at the moment.
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- Date & Quick Navigation -->
+            <div class="text-end mt-4 mt-md-0 d-flex flex-column align-items-end">
+                <span class="text-muted mb-2" id="current-date" style="font-size: 0.95rem;">Loading...</span>
+
+                <div class="dropdown">
+                    <button class="btn btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        Go to Page
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{% url 'staff_ticket_list' %}"><i class="bi bi-ticket-detailed me-2"></i>Ticket List</a></li>
+                        <li><a class="dropdown-item" href="{% url 'staff_profile' %}"><i class="bi bi-person-circle me-2"></i>My Profile</a></li>
+                        <li><a class="dropdown-item" href="{% url 'staff_announcements' %}"><i class="bi bi-megaphone me-2"></i>Announcements</a></li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<!-- Announcements -->
+<div class="card mb-4 shadow-sm border-0" style="background-color: #f0f4f8; border-radius: 1rem;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center" style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+        <h5 class="mb-0">Messages from Administration</h5>
+        {% if announcements %}
+            <a href="{% url 'staff_announcements' %}" class="btn btn-sm btn-outline-primary">
+                View All
+            </a>
+        {% endif %}
+    </div>
+    <div class="card-body px-5 py-4">
+        {% if announcements %}
+            {% for announcement in announcements %}
+                <div class="alert alert-warning d-flex justify-content-between align-items-center mb-3" style="font-size: 1rem;">
+                    <span>{{ announcement.content }}</span>
+                    <small class="text-muted ms-3">{{ announcement.created_at|date:"M d, Y" }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted text-center mb-0"><i class="bi bi-envelope me-2"></i>No announcements right now.</p>
+        {% endif %}
+    </div>
+</div>
+
+
+<!-- Stats -->
+<div class="row">
+    <!-- My Assigned Tickets -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0 h-100" style="background-color: #f0f4f8; border-radius: 1rem;">
+            <div class="card-header bg-white text-start" style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+                <h5 class="mb-0 fw-semibold">My Assigned Tickets</h5>
+            </div>
+            <div class="card-body px-5 py-4 text-center">
+                <h2 class="text-primary mb-2">{{ assigned_tickets_count|default:"0" }}</h2>
+                <p class="text-muted mb-3">Tickets assigned directly to you</p>
+                <a href="{% url 'staff_ticket_list' %}?status=all&department_filter=assigned" class="btn btn-outline-secondary btn-sm">View All</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Tickets -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0 h-100" style="background-color: #f0f4f8; border-radius: 1rem;">
+            <div class="card-header bg-white text-start" style="border-top-left-radius: 1rem; border-top-right-radius: 1rem;">
+                <h5 class="mb-0 fw-semibold">Department Tickets</h5>
+            </div>
+            <div class="card-body px-5 py-4 text-center">
+                <h2 class="text-primary mb-2">{{ department_tickets_count|default:"0" }}</h2>
+                <p class="text-muted mb-3">Tickets in your department</p>
+                {% if unassigned_dept_tickets > 0 %}
+                    <span class="badge bg-danger mb-2">{{ unassigned_dept_tickets }} unassigned</span><br>
+                {% endif %}
+                <a href="{% url 'staff_ticket_list' %}?department_filter=mine" class="btn btn-outline-primary btn-sm">View</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Greeting Script -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const greetingEl = document.getElementById("greeting");
+        const dateEl = document.getElementById("current-date");
+
+        const fullName = "{{ request.user.get_full_name|default:request.user.username }}";
+        const now = new Date();
+        const hour = now.getHours();
+        let timeOfDay;
+
+        if (hour < 12) timeOfDay = "Good Morning";
+        else if (hour < 18) timeOfDay = "Good Afternoon";
+        else timeOfDay = "Good Evening";
+
+        const firstName = fullName.trim().split(" ")[0];
+        greetingEl.textContent = `${timeOfDay}, ${firstName}`;
+        dateEl.textContent = now.toLocaleDateString(undefined, {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric'
+        });
+    });
+</script>
+
+<!-- Styles -->
+<style>
+    .welcome-card {
+        background-color: #f8f9fa;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .gradient-text {
+        font-size: 2rem;
+        background: linear-gradient(270deg, #00aaff, #0055aa, #002b5e);
+        background-size: 300% 300%;
+        animation: gradientMove 6s ease infinite;
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .card {
+        border-radius: 1rem;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    h5.fw-bold {
+        font-size: 1.25rem;
+    }
+
+    h2.text-primary {
+        font-weight: 600;
+        font-size: 2rem;
+    }
+</style>
+{% endblock %}

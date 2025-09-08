@@ -1,0 +1,239 @@
+{% extends 'student/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col">
+            <div class="p-4 rounded shadow-sm d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"
+                 style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(240, 242, 245, 0.8), rgba(225, 230, 235, 0.7)); border: 1px solid #dee2e6;">
+                
+                <!-- Left Content -->
+                <div>
+                    <h2 class="mb-1 fw-bold" style="color: #0055aa;">Submit New Query</h2>
+                    <p class="text-muted mb-0" style="font-size: 1.05rem;">Create a new support ticket</p>
+                </div>
+                <div>
+                    <a href="{% url 'student_dashboard' %}" class="btn btn-outline-dark shadow-sm">
+                        <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Left Column: Form -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 mb-4"
+                style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(218, 220, 222, 0.618), rgba(232, 235, 238, 0.618));">
+                 <div class="card-body p-4">
+                    <form method="post" novalidate class="ticket-form">
+                        {% csrf_token %}
+
+                        <!-- Form Errors -->
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger mb-4">
+                            {% for error in form.non_field_errors %}
+                                <p class="mb-0">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Subject -->
+                        <div class="mb-4">
+                            <label for="id_subject" class="form-label h6 text-secondary text-uppercase fw-semibold">Subject</label>
+                            <input type="text" name="subject" class="form-control {% if form.subject.errors %}is-invalid{% endif %}" id="id_subject" 
+                                   required placeholder="Brief summary of your query" value="{{ form.subject.value|default:'' }}">
+                            {% if form.subject.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.subject.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <small class="form-text text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Enter a clear, brief title for your query
+                            </small>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label for="id_description" class="form-label h6 text-secondary text-uppercase fw-semibold">Description</label>
+                            <textarea name="description" class="form-control {% if form.description.errors %}is-invalid{% endif %}" 
+                                      id="id_description" rows="5" required placeholder="Please provide detailed information about your query">{{ form.description.value|default:'' }}</textarea>
+                            {% if form.description.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.description.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <small class="form-text text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Include all relevant details, dates, and any other information that might be helpful
+                            </small>
+                        </div>
+
+                        <!-- Department -->
+                        <div class="mb-4">
+                            <label for="id_department" class="form-label h6 text-secondary text-uppercase fw-semibold">Department</label>
+                            <div class="{% if form.department.errors %}is-invalid{% endif %}">
+                                {{ form.department }}
+                            </div>
+                            {% if form.department.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.department.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <small class="form-text text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Select the department related to your query
+                            </small>
+                        </div>
+
+                        <!-- Info Alert -->
+                        <div class="alert alert-info bg-light border-info rounded shadow-sm">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-lightbulb fa-2x text-info"></i>
+                                </div>
+                                <div>
+                                    <h6 class="alert-heading mb-2 fw-bold">Before submitting:</h6>
+                                    <ul class="mb-0 ps-3">
+                                        <li>Please check if your question is already answered in our FAQ section</li>
+                                        <li>Include all relevant information to help us assist you better</li>
+                                        <li>Ensure you've selected the correct department for your query</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a href="{% url 'student_dashboard' %}" class="btn btn-light shadow-sm">Cancel</a>
+                            <button type="submit" class="btn btn-primary shadow-sm px-4">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Query
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Tips -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4"
+                style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(218, 220, 222, 0.618), rgba(232, 235, 238, 0.618));">
+                 <div class="card-header bg-transparent border-bottom"
+                     style="border-top-left-radius: 1.25rem; border-top-right-radius: 1.25rem;">
+                    <h5 class="mb-0 text-primary fw-semibold">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>
+                        Tips for a Good Query
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3 d-flex align-items-start">
+                            <span class="badge bg-success rounded-circle p-2 me-2">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span>Be specific about your issue</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-start">
+                            <span class="badge bg-success rounded-circle p-2 me-2">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span>Include relevant dates or deadlines</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-start">
+                            <span class="badge bg-success rounded-circle p-2 me-2">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span>Mention any steps you've already taken</span>
+                        </li>
+                        <li class="mb-0 d-flex align-items-start">
+                            <span class="badge bg-success rounded-circle p-2 me-2">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span>Provide any error messages if applicable</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ticket-form .form-control {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        border-color: #dee2e6;
+    }
+    
+    .ticket-form .form-control:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+    }
+
+    .ticket-form .form-select {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        border-color: #dee2e6;
+    }
+
+    .ticket-form textarea {
+        min-height: 120px;
+    }
+
+    .card {
+        border-radius: 0.75rem;
+        border: 1px solid rgba(0,0,0,.1);
+    }
+
+    .card-header {
+        border-top-left-radius: 0.75rem !important;
+        border-top-right-radius: 0.75rem !important;
+    }
+
+    .btn {
+        padding: 0.5rem 1.5rem;
+        border-radius: 0.5rem;
+    }
+
+    .alert {
+        border-radius: 0.75rem;
+    }
+
+    .form-text {
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+        color: #6c757d !important;
+    }
+    
+    .invalid-feedback {
+        display: block;
+        width: 100%;
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: #dc3545;
+    }
+    
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+    
+    .form-control.is-invalid:focus, 
+    .form-select.is-invalid:focus {
+        border-color: #dc3545 !important;
+        box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25) !important;
+    }
+</style>
+{% endblock %}

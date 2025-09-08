@@ -1,0 +1,205 @@
+\chapter{Design and implementation}
+\label{chap:design-and-implementation}
+
+
+\section{Architecture}
+\label{sect:architecture}
+
+The system obeys the Model-View-Template (MVT) architecture pattern, implemented using the Django web framework. This architecture separates concerns into three components: data models, business logic in views, and presentation templates.
+
+\subsection{Framework Selection}
+
+We looked at and discussed several frameworks before selecting Django:
+
+\begin{center}
+\begin{tabular}{|l|p{5cm}|p{5cm}|}
+\hline
+\textbf{Framework} & \textbf{Advantages} & \textbf{Disadvantages} \\
+\hline
+Django & Built-in admin, ORM, security features & Steeper learning curve \\
+Flask & Lightweight, flexible & Requires more custom development \\
+Express.js & JavaScript integration, async support & Different language ecosystem \\
+\hline
+\end{tabular}
+\end{center}
+
+Django was chosen mainly for its built-in security features, ORM capabilities, and authentication system and the fact that the entire team had experience building with it since it was the main framework for the Small Group Project last semester. Although Flask offered more flexibility, Django's ``batteries-included'' approach aligned with our need to rapidly develop a secure system with complex user roles.
+
+We used SQLite for initial development due to its simplicity and zero-configuration setup. For production deployment, the system is designed to transition to PostgreSQL via Django's database abstraction layer, offering better concurrency and scalability.
+
+\subsection{System Components}
+
+The system is broadly divided into 5 components, each with a well defined role:
+
+\begin{itemize}
+    \item \textbf{Authentication Component:} Manages user registration, login, and role-based access.
+    \item \textbf{Ticket Management Component:} Handles the full ticket life cycle- creation, updates, and resolution.
+    \item \textbf{Notification System:} Sends email notifications and reminders.
+    \item \textbf{Analytics Component:} Provides performance metrics and visual reporting.
+    \item \textbf{Department Management Component:} Handles the dynamic configuration of departments and assignment rules.
+\end{itemize}
+
+Our decision to separate the system into multiple components was based on the Single Responsibility Principle (SRP) from SOLID, which promotes loose coupling and high cohesion.
+
+\section{Database Design}
+
+The system’s database schema adheres to normalization principles in order to ensure data integrity and minimize redundancy.
+
+\subsection{User Model Design Decision}
+
+A major decision was to extend Django’s built-in authentication system.
+
+\begin{itemize}
+    \item Use Django’s default User model
+    \item \textbf{Extend AbstractUser (Selected)}
+    \item Create a custom user model from AbstractBaseUser
+\end{itemize}
+
+We chose to extend \texttt{AbstractUser} so that we can retain Django's authentication logic along with adding role-based fields. This aligns with the Open-Closed Principle—enhancing functionality without modifying existing code. Even though a custom model would provide more flexibility, it posed higher development overhead and risk.
+
+\subsection{Entity Relationships}
+
+The primary entities and their relationships are:
+
+\begin{itemize}
+    \item \textbf{User $\rightarrow$ Student/Staff:} One-to-One (specialization)
+    \item \textbf{Ticket $\rightarrow$ Student:} Many-to-One (multiple tickets per student)
+    \item \textbf{Ticket $\rightarrow$ Staff:} Many-to-One (staff can handle multiple tickets)
+    \item \textbf{Department $\rightarrow$ Staff/Ticket:} One-to-Many
+\end{itemize}
+
+In order to optimize query performance we strategically used foreign keys and indexes, especially for the more frequent queries like retrieving tickets by user or staff assignments.
+
+\section{Implementation of Challenging Requirements}
+
+\subsection{Automatic Ticket Assignment}
+
+One of the more challenging requirements was auto-assigning tickets to staff while balancing workloads of each staff.
+
+\textbf{Design Challenge:} Equitably distribute tickets among available staff in their respective departments.
+
+\textbf{Solution:} An algorithm in the \texttt{CreateTicketView} selects a staff member based on:
+\begin{enumerate}
+    \item Department match
+    \item Number of active tickets
+    \item Approval status
+\end{enumerate}
+
+This reflects the Strategy design pattern, reflecting flexibility in future assignment strategies.
+
+\subsection{Bidirectional Email Integration}
+
+\textbf{Design Challenge:} Integrate email to support communication both from and to the system.
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item IMAP used to poll departmental inboxes
+    \item Message-ID used to avoid duplicates
+    \item Threading logic links related messages to tickets
+\end{itemize}
+
+Here we utilize the Adapter pattern to bridge email inputs with other internal ticket objects.
+
+\section{Security Architecture}
+
+Our approach in this system regarding security design follows the principles of defense in depth, with multiple layers of protection.
+
+\subsection{Authentication}
+
+\begin{itemize}
+    \item Enforced strong passwords using Django policies
+    \item Email verification before activation
+    \item Secure token-based password resets
+\end{itemize}
+
+\subsection{Authorization}
+
+Role-based access is implemented using custom mixins. Here we follow the Composite pattern, which allows reusable authorization logic across multiple views. This evolved from early function-based checks, enhancing the maintainability and consistency of the system.
+
+\subsection{Data Protection}
+
+Form validation follows a validate-early pattern:
+
+\begin{itemize}
+    \item Client-side checks for UX
+    \item Server-side enforcement
+    \item CSRF tokens on all forms
+\end{itemize}
+
+This multiple layer approach acts as a secure fail safe, making sure the system is not left vulnerable even if 1 of the layers break.
+
+\section{Evolving Design Decisions}
+
+\subsection{Department Model Evolution}
+
+Initially, departments were hardcoded as choices. This approach limited flexibility.
+
+\textbf{Improvement:} Introduced a \texttt{Department} model for real time management. While this added complexity to queries, it allowed for flexible configurability for admin users.
+
+\subsection{Notification System Refinement}
+
+We originally designed it with plaintext messages but over the course of the project, user feedback led to upgrades.
+
+\textbf{Enhancements:}
+\begin{itemize}
+    \item HTML email templates
+    \item Ticket context with links
+    \item Automated reminders for inactivity
+\end{itemize}
+
+This reflects iterative design and responsiveness to user needs.
+
+\section{Performance Considerations}
+
+\subsection{Query Optimization}
+
+Admin analytics posed major performance bottlenecks due to large data sets.
+
+\textbf{Optimizations:}
+\begin{itemize}
+    \item Used \texttt{select\_related} and \texttt{prefetch\_related}
+    \item Performed aggregation in the database using \texttt{annotate}
+    \item Cached results with invalidation strategies
+\end{itemize}
+
+\subsection{Scalability}
+
+Though built initially for a small user base, we quickly realized in the event of mass adoption across universities, scalability was a design priority.
+
+\begin{itemize}
+    \item Pagination to prevent memory overload
+    \item Asynchronous email handling to reduce latency
+    \item Indexes on frequently queried fields
+\end{itemize}
+
+This anticipates future growth without sacrificing present performance.
+
+\section{Interface Design Patterns}
+
+\subsection{Separation of Concerns}
+
+Templates make use of inheritance to reduce redundant code and maintain a consistent layout all the while allowing for custom content too. This is a reflection of the Template Method pattern.
+
+\subsection{Form Handling}
+
+Validation within multiple form classes has been made centralized by design to improve maintainability and clearly encapsulates business logic. Earlier in the development cycle logic was scattered across views, but towards the end we consolidated it in line with MVC principles.
+\section{Conclusion}
+
+The key principles that allowed us to build this architecture with a balance of security, scalability and maintainability in mind are:
+
+\begin{itemize}
+    \item \textbf{Separation of Concerns:} Components have distinct responsibilities
+    \item \textbf{DRY Principle:} Shared logic extracted into reusable mixins and services
+    \item \textbf{Defense in Depth:} Multiple security layers for resilience
+    \item \textbf{Open-Closed Principle:} Extendable design without core modification
+\end{itemize}
+
+Future improvements could include:
+
+\begin{itemize}
+    \item A more detailed permissions system
+    \item Event-driven architecture for better decoupling
+    \item API-first design for mobile and third-party integration
+\end{itemize}
+
+Overall the architecture supporting the successful implementation of a maintainable and extendable ticketing system was possible because of the design choices that we made.

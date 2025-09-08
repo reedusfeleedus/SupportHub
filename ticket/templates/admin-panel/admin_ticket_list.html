@@ -1,0 +1,310 @@
+{% extends 'admin-panel/base.html' %}
+
+{% block title %}Admin Dashboard - University Helpdesk{% endblock %}
+
+{% block content %}
+<div class="row mb-4 justify-content-center">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 px-4 py-3"style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(245, 247, 250, 0.667), rgba(232, 235, 238, 0.651));">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                                <div>
+                    <br>
+                    <h2 class="mb-1 fw-bold" style="color: #0055aa;">Tickets</h2>
+                    <p class="text-muted mb-0">View and manage all submitted tickets</p>
+                    <br>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-dark">
+                        <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if messages %}
+    <div class="row mb-4">
+        <div class="col">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+<!-- Ticket Status Filter - Now always visible -->
+<div class="mb-4">
+    <div class="d-flex justify-content-center mb-4">
+        <div class="btn-group" role="group" aria-label="Ticket status filter">
+            <a href="?status=all" class="btn btn-outline-primary {% if status == 'all' %}active{% endif %}">
+                All
+            </a>
+            <a href="?status=open" class="btn btn-outline-primary {% if status == 'open' %}active{% endif %}">
+                Open ({{ open_count }})
+            </a>
+            <a href="?status=pending" class="btn btn-outline-primary {% if status == 'pending' %}active{% endif %}">
+                Pending ({{ pending_count }})
+            </a>
+            <a href="?status=closed" class="btn btn-outline-primary {% if status == 'closed' %}active{% endif %}">
+                Closed ({{ closed_count }})
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Tickets Table -->
+<div class="card shadow-sm border-0 mb-4"
+     style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(245, 247, 250, 0.667), rgba(232, 235, 238, 0.651));">
+
+    <div class="card-header bg-transparent border-bottom px-4 py-3"
+         style="border-top-left-radius: 1.25rem; border-top-right-radius: 1.25rem;">
+        <h5 class="mb-0 text-primary fw-semibold">Ticket List</h5>
+    </div>
+
+    <div class="card-body px-4 py-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-muted fw-semibold">
+                            {% if order_attr != "id" %}
+                                <a href="?status={{ status }}&order=desc&order_attr=id" class="text-decoration-none text-muted">ID</a>
+                            {% else %}
+                                <a href="?status={{ status }}&order={% if order == 'desc' %}asce{% else %}desc{% endif %}&order_attr=id" class="text-decoration-none text-muted">
+                                    ID
+                                    <i class="bi {% if order == 'desc' %}bi-chevron-up{% else %}bi-chevron-down{% endif %}"></i>
+                                </a>
+                            {% endif %}
+                        </th>
+                        <th class="text-muted fw-semibold">
+                            {% if order_attr != "subject" %}
+                                <a href="?status={{ status }}&order=desc&order_attr=subject" class="text-decoration-none text-muted">Subject</a>
+                            {% else %}
+                                <a href="?status={{ status }}&order={% if order == 'desc' %}asce{% else %}desc{% endif %}&order_attr=subject" class="text-decoration-none text-muted">
+                                    Subject
+                                    <i class="bi {% if order == 'desc' %}bi-chevron-up{% else %}bi-chevron-down{% endif %}"></i>
+                                </a>
+                            {% endif %}
+                        </th>
+                        <th class="text-muted fw-semibold">
+                            {% if order_attr != "status" %}
+                                <a href="?status={{ status }}&order=desc&order_attr=status" class="text-decoration-none text-muted">Status</a>
+                            {% else %}
+                                <a href="?status={{ status }}&order={% if order == 'desc' %}asce{% else %}desc{% endif %}&order_attr=status" class="text-decoration-none text-muted">
+                                    Status
+                                    <i class="bi {% if order == 'desc' %}bi-chevron-up{% else %}bi-chevron-down{% endif %}"></i>
+                                </a>
+                            {% endif %}
+                        </th>
+                        <th class="text-muted fw-semibold">
+                            {% if order_attr != "date_submitted" %}
+                                <a href="?status={{ status }}&order=desc&order_attr=date_submitted" class="text-decoration-none text-muted">Submitted</a>
+                            {% else %}
+                                <a href="?status={{ status }}&order={% if order == 'desc' %}asce{% else %}desc{% endif %}&order_attr=date_submitted" class="text-decoration-none text-muted">
+                                    Submitted
+                                    <i class="bi {% if order == 'desc' %}bi-chevron-up{% else %}bi-chevron-down{% endif %}"></i>
+                                </a>
+                            {% endif %}
+                        </th>
+                        <th class="text-muted fw-semibold">Email</th>
+                        <th class="text-muted fw-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>#{{ ticket.id }}</td>
+                        <td>{{ ticket.subject }}</td>
+                        <td>
+                            <span class="badge {% if ticket.status == 'open' %}bg-primary{% elif ticket.status == 'pending' %}bg-warning{% else %}bg-success{% endif %}">
+                                {{ ticket.status|title }}
+                            </span>
+                        </td>
+                        <td>{{ ticket.date_submitted|date:"M d, Y" }}</td>
+                        <td>{{ ticket.email }}</td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="{% url 'admin_ticket_detail' ticket.id %}" class="btn btn-sm btn-outline-info">View</a>
+                                {% if ticket.status != 'closed' %}
+                                {% endif %}
+                                {% if ticket.status != 'closed' and ticket.assigned_staff == request.user.staff %}
+                                    <form method="post" action="{% url 'manage_ticket' ticket.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" name="action" value="close" class="btn btn-sm btn-success">Close</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No tickets found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="assign-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Assign to</h5>
+        <button type="button" class="close btn close-modal" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <label>Department</label>
+          <select class="form-control mb-3" id="department">
+              <option value="" selected>Select Department</option>
+              {% for department in departments %}
+              	<option value="{{ department.0 }}" >{{ department.1 }}</option>
+              {% endfor %}
+          </select>
+          <label>Staff</label>
+          <select class="form-control" id="staff">
+              <option value="" selected>Select Staff</option>
+          </select>
+
+          <div class="form-check closed_ticket">
+            <input type="checkbox" class="form-check-input" id="closed_ticket">
+            <label class="form-check-label" for="closed_ticket">Close Ticket</label>
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary close-modal" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="save-btn">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    $(document).ready(function (){
+        var ticket_id=""
+        $(".close-modal").on("click",function (){
+            close_modal();
+        })
+        $("#department").on("change",function (){
+            get_staff_by_department($(this).val())
+        })
+        $("#save-btn").on("click",function (){
+            save_ticket(ticket_id,$("#department").val(),$("#staff").val(),$("#closed_ticket").prop("checked"));
+        });
+        $("#staff").on("change",function (){
+            if($(this).val()){
+                $(".closed_ticket").show();
+            }else{
+                $(".closed_ticket").hide();
+            }
+        })
+        $(".open-assign-modal").on("click", function () {
+            ticket_id = $(this).data("ticketid");
+            ajaxRequest('/control-panel/api/ticket_details', { ticket_id: ticket_id })
+            .then(data => {
+                data=data.response
+                if (data && data.department) {
+                    // Load staff based on department
+                    get_staff_by_department(data.department, data.assigned_staff_id);
+                    if (data.assigned_staff_id){
+                        $(".closed_ticket").show();
+                    }else{
+                        $(".closed_ticket").hide();
+                    }
+                    if(data.status === "closed"){
+                        $("closed_ticket").prop("checked",true);
+                    }else{
+                        $("closed_ticket").prop("checked",false);
+                    }
+                    $("#department").val(data.department);
+                }
+            })
+            .catch(error => {
+                alert('Error: ' + error);
+            });
+            // Show the modal
+            $("#assign-modal").modal("show");
+        });
+
+
+        function get_staff_by_department(department, selected = "") {
+            ajaxRequest('/control-panel/api/get_staff_by_department', { department: department })
+                .then(data => {
+                    let response = data.response
+                    if (response) {
+                        let staffSelect = $("#staff");
+                        staffSelect.empty(); // Clear previous options
+
+                        // Add a default placeholder option
+                        staffSelect.append(`<option value="" selected>Select Staff</option>`);
+
+                        // Loop through the returned staff list and append options
+                        response.forEach(staff => {
+                            staffSelect.append(`<option value="${staff.id}">${staff.name}</option>`);
+                        });
+
+                        // Set the selected staff member if provided
+                        $("#staff").val(selected);
+                    }
+                })
+                .catch(error => {
+                    alert('Error: ' + error);
+                });
+        }
+        function close_modal(){
+            let staffSelect = $("#staff");
+            staffSelect.val("")
+            $("#department").val("")
+            staffSelect.empty()
+            staffSelect.append(`<option value="" selected>Select Staff</option>`);
+            $("closed_ticket").prop("checked",false);
+            $("#assign-modal").modal("hide");
+        }
+        function save_ticket(ticket_id,department,assigned_staff_id,ticket_status){
+            ajaxRequest('/control-panel/api/ticket_assign', {
+                ticket_id: ticket_id,
+                assigned_staff_id:assigned_staff_id,
+                department:department,
+                ticket_status:ticket_status
+            })
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                }
+
+            })
+            .catch(error => {
+                alert('Error: ' + error);
+            });
+        }
+    });
+</script>
+
+</div>
+
+<style>
+    .table thead th {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #6c757d; 
+}
+.table thead th a:hover {
+    color: #0055aa;
+    text-decoration: underline;
+}
+
+
+</style>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<!-- Hero Section with Lower Opacity & Rounded Edges -->
+<div class="hero-section text-center d-flex align-items-center justify-content-center position-relative" 
+     style="height: 60vh; border-radius: 20px; overflow: hidden;">
+    <!-- Background Image with Opacity -->
+    <div style="position: absolute; width: 100%; height: 100%; background: url('{% static 'images/about-bg.png' %}') center/cover no-repeat; opacity: 0.5;">
+    </div>
+    <!-- Overlay Text -->
+    <h1 class="fw-bold position-relative" style="font-size: 3rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); color: white;">
+        About University Helpdesk
+    </h1>
+</div>
+
+<!-- About Content Section -->
+<div class="container my-5">
+    <div class="row g-4">
+        <!-- Our Mission -->
+        <div class="col-md-12" data-aos="fade-up">
+            <div class="p-4 shadow bg-light rounded-3">
+                <h5 style="color: #1818bc; font-weight: bold;">Our Mission</h5>
+                <p>University Helpdesk is created by students, for students. We understand the unique technical challenges that students face because we experience them too. Our mission is to provide peer-to-peer technical support that's approachable, effective, and tailored to the student experience.</p>
+            </div>
+        </div>
+
+        <!-- Who We Are -->
+        <div class="col-md-12" data-aos="fade-up">
+            <div class="p-4 shadow bg-light rounded-3">
+                <h5 style="color: #1818bc; font-weight: bold;">Who We Are</h5>
+                <p>Our team consists entirely of student volunteers from various disciplines across campus. We're tech enthusiasts who love helping our fellow students overcome technical hurdles. Being students ourselves, we understand the time constraints and unique needs of the university community.</p>
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="col-md-12" data-aos="fade-up">
+            <div class="p-4 shadow bg-light rounded-3">
+                <h5 style="color: #1818bc; font-weight: bold;">Our Values</h5>
+                <p style="color: black;">
+                    Peer-to-peer support and understanding. Creating a judgment-free zone for all tech questions. 
+                    Knowledge sharing and skill development. Flexible support that works around student schedules. 
+                    Building community through technology.
+                </p>
+            </div>
+        </div>
+
+        <!-- By Students, For Students -->
+        <div class="col-md-12" data-aos="fade-up">
+            <div class="p-4 shadow bg-light rounded-3">
+                <h5 style="color: #1818bc; font-weight: bold;">By Students, For Students</h5>
+                <p>What makes our helpdesk unique is that we speak your language. We've sat in the same classrooms, used the same online platforms, and faced the same technical challenges. We're not just solving your tech problems—we're sharing solutions from one student to another.</p>
+                <p>Our volunteer hours accommodate student schedules, with extended support during midterms and finals. We're accessible through drop-in sessions at our campus locations, direct messaging on the university app, and our student-monitored email system.</p>
+            </div>
+        </div>
+
+        <!-- Join Our Team -->
+        <div class="col-md-12" data-aos="fade-up">
+            <div class="p-4 shadow bg-light rounded-3">
+                <h5 style="color: #1818bc; font-weight: bold;">Join Our Team</h5>
+                <p>Are you tech-savvy and enjoy helping others? The University Helpdesk is always looking for student volunteers! Joining our team is a great way to build your resume, develop technical skills, and connect with peers across campus. No advanced technical knowledge required—just a willingness to learn and help fellow students.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center my-5"> 
+    <a href="{% url 'home' %}" class="btn btn-primary px-4 py-2" 
+       style="background-color: #1818bc; border: none; border-radius: 8px;">
+        Back to Home
+    </a>
+</div>
+
+
+{% endblock %}

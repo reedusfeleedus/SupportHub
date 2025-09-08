@@ -1,0 +1,111 @@
+\chapter{Testing}
+\label{chap:testing}
+
+This chapter discusses how the software has been tested, including our approach, tools, quality assurance processes, and an evaluation of our testing strategy.
+
+\section{Approach and tools}
+
+Our approach towards testing was built upon several different methodologies to guarantee the correctness, reliability and security of our ticketing system.
+
+\begin{enumerate}
+    \item \textbf{Automated Unit Testing}: Django's built in \texttt{TestCase} class was used to create unit tests that focused on each individual component of the system. All of these tests are located in the \texttt{ticket/tests/} directory and they include:
+    \begin{itemize}
+        \item Model validation tests (\texttt{test\_auth.py})
+        \item Form validation tests (\texttt{test\_staff\_forms.py})
+        \item URL routing tests (\texttt{test\_basic\_views.py})
+    \end{itemize}
+    
+    The goal of unit testing was to confirm that individual components functioned correctly in isolation. This approach is heavily used across the application with our code containing 17 different test files with about 250 test cases written in total.
+
+    \item \textbf{Integration Testing}: Integration testing was implemented to check if different system components would work cohesively in the right way. Examples of these tests include:
+    \begin{itemize}
+        \item Authentication workflow tests (\texttt{test\_auth\_views.py}) 
+        \item Ticket creation and management workflow tests (\texttt{test\_student\_dashboard.py}, \texttt{test\_staff\_views.py})
+    \end{itemize}
+    
+    Integration testing was essential in allowing us to verify whether multiple components of the application interacted correctly and business processes worked end-to-end.
+
+    \item \textbf{Functional Testing}: We made use of Django's test client to simulate HTTP requests and verify responses at application level, which includes:
+    \begin{itemize}
+        \item Dashboard functionality tests (\texttt{test\_student\_dashboard.py}, \texttt{test\_staff\_views.py})
+        \item Authentication and authorization tests (\texttt{test\_auth\_views.py})
+    \end{itemize}
+    
+    These tests were crucial in determining that the application worked correctly from the end user's perspective.
+
+    \item \textbf{Code Coverage Analysis}: We used the Python \texttt{coverage} tool to measure test coverage, identifying untested areas of code. The detailed reports are available in the \texttt{htmlcov/} directory, with an overall coverage of 90\%.
+
+    \item \textbf{Management Command Testing}: We created specific tests for Django management commands (\texttt{test\_management\_commands\_seed.py}, \texttt{test\_management\_commands\_unseed.py}, \texttt{test\_management\_commands\_user\_info.py}), which helped us ensure that data seeding and management utilities worked correctly.
+
+    \item \textbf{Manual Testing}: We performed manual tests for aspects difficult to automate, including UI/UX elements, responsive design, and complex user workflows. A detailed manual testing plan is included in the appendix.
+\end{enumerate}
+
+\section{Quality assurance processes}
+
+To make sure consistent testing quality we implemented multiple measures:
+
+\begin{enumerate}
+    \item \textbf{Test-Driven Development (TDD)}: For critical components, tests were written before development which helped us guide the implementation in a flawless manner. For example, the authentication system tests (\texttt{test\_auth.py}) were written before implementing the corresponding functionality, guiding its development.
+
+    \item \textbf{Continuous Integration}: Tests were automatically run on each code commit, ensuring immediate feedback on potential issues. This process revealed several edge cases, particularly in the ticket assignment functionality (\texttt{test\_automatic\_assignment\_staff.py}).
+
+    \item \textbf{Code Reviews}: All test implementations underwent peer review before merging, helping us certify test quality and coverage. Comprehensive meetings took place before initiating merges and planning testing approaches a where additional tests were added and requested.
+    
+    \item \textbf{Regular Test Maintenance}: Tests were regularly updates as and when the scope of the project changed or our requirements evolved over the course of the project. For instance, the department filtering tests (\texttt{test\_department\_filtering\_staff.py}) were significantly expanded when that feature was enhanced.
+
+    \item \textbf{Testing Standards}: We established patterns and formats for testing early on to make sure all our tests were organized well using descriptive test method names and comprehensive docstrings to document each test case's purpose. This standard is evident across all test files and made maintenance easier.
+\end{enumerate}
+
+\section{Evaluation of testing}
+
+\subsection{Strengths}
+
+\begin{enumerate}
+    \item \textbf{Comprehensive Coverage}: Our overall code coverage of 90\% indicates good testing breadth. Specifically, we achieved:
+    \begin{itemize}
+        \item 100\% coverage of model definitions (\texttt{models.py})
+        \item 89\% coverage of form validation (\texttt{forms.py})
+        \item 78\% coverage of view logic (\texttt{views.py})
+    \end{itemize}
+
+    This coverage helped us conclude that most code paths were well tested and safe to use.
+
+    \item \textbf{Authentication Testing}: Authentication mechanisms received thorough testing (\texttt{test\_auth.py}, \texttt{test\_auth\_views.py}), ensuring the integrity of security-critical workflows like login, signup, and password reset.
+
+    \item \textbf{Business Logic Testing}: Core ticketing workflows were well-tested, including ticket creation, assignment, and status updates (\texttt{test\_student\_dashboard.py}, \texttt{test\_staff\_views.py}).
+
+    \item \textbf{Edge Case Handling}: We made sure our tests specifically address edge cases, such as invalid input handling and permission checks to safeguard the system against real world scenarios.
+\end{enumerate}
+
+\subsection{Weaknesses}
+
+\begin{enumerate}
+    \item \textbf{Incomplete Coverage}: While 90\% overall coverage is good, key components remain undertested:
+    \begin{itemize}
+        \item Email functionality has only 19\% coverage (\texttt{email\_utils.py})
+        \item Management commands are largely untested (0\% coverage of \texttt{seed.py} and \texttt{unseed.py})
+    \end{itemize}
+    
+    These gaps represent potential areas for system instability but dont necessarily break the user experience or the product in any critical way.
+
+    \item \textbf{UI Testing Limitations}: Most of our automated tests are directed towards the system backend and rarely touch upon testing of frontend JavaScript interactions. We have tried to partially mitigate this by manual testing but it still remains a weakness.
+
+    \item \textbf{Performance Testing}: We have not implemented any stress tests on database queries which could prove to be a bottleneck in case of a large scale up of the application. We could improve upon the systemic performance testing of the application.
+
+    \item \textbf{Mobile Responsiveness Testing}: While manual testing covered some mobile scenarios, we lack automated testing for responsive design across different device sizes.
+\end{enumerate}
+
+\subsection{Future Improvements}
+
+To address these weaknesses, future testing efforts should focus on:
+
+\begin{enumerate}
+    \item Increasing coverage of email functionality and management commands
+    \item Implementing browser automation tests for UI testing (e.g., using Selenium)
+    \item Adding performance testing for key workflows
+    \item Expanding mobile responsiveness testing
+\end{enumerate}
+
+\section{Conclusion}
+
+Our testing approach combined comprehensive automated testing of key backend systems and processes with manual testing of UI and frontend related features to ensure a quality system. The high level of automated test coverage (90\%) provides confidence in the system's correctness, while our quality assurance process helped us make our test implementations consistent throughout the project. Despite identified gaps in coverage, particularly around email functionality and UI testing, the tested components represent the most critical aspects of the system, providing a solid foundation for future development.

@@ -1,0 +1,117 @@
+{% extends 'student/base.html' %}
+
+{% block content %}
+<div class="ticket-header p-4 rounded shadow-sm mb-4 text-left"
+style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(245, 247, 250, 0.667), rgba(232, 235, 238, 0.651));">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <!-- Left Content -->
+        <div>
+            <h2 class="mb-1 fw-bold" style="color: #0055aa;">Account Settings</h2>
+            <p class="text-muted mb-0" style="font-size: 1.05rem;">Manage your account information and preferences</p>
+        </div>
+
+        <!-- Right Side Button (Optional) -->
+        <div>
+            <a href="{% url 'student_dashboard' %}" class="btn btn-outline-dark shadow-sm">
+                <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags %}alert-{{ message.tags|lower }}{% else %}alert-info{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-8">
+        <!-- Personal Information -->
+        <div class="card shadow-sm border-0 mb-4"
+             style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(245, 247, 250, 0.667), rgba(232, 235, 238, 0.651));">
+            <div class="card-header bg-transparent border-bottom px-4 py-3" style="border-top-left-radius: 1.25rem; border-top-right-radius: 1.25rem;">
+                <h5 class="mb-0 text-primary fw-semibold">Personal Information</h5>
+            </div>
+            <div class="card-body px-4 py-4">
+                <form method="post" action="{% url 'student_settings' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="personal_info">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ name }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ email }}">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Update Information</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card shadow-sm border-0 mb-4"
+        style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(245, 247, 250, 0.667), rgba(232, 235, 238, 0.651));">
+        <div class="card-header bg-transparent border-bottom px-4 py-3" style="border-top-left-radius: 1.25rem; border-top-right-radius: 1.25rem;">
+                <h5 class="mb-0 text-primary fw-semibold">Change Password</h5>
+            </div>
+            <div class="card-body px-4 py-4">
+                <form method="post" action="{% url 'student_settings' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="password_change">
+                    <div class="mb-3">
+                        <label for="current_password" class="form-label">Current Password</label>
+                        <input type="password" class="form-control" id="current_password" name="current_password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="new_password" class="form-label">New Password</label>
+                        <input type="password" class="form-control" id="new_password" name="new_password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Status -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4"
+        style="border-radius: 1.25rem; background: linear-gradient(135deg, rgba(245, 247, 250, 0.667), rgba(232, 235, 238, 0.651));">
+        <div class="card-header bg-transparent border-bottom px-4 py-3" style="border-top-left-radius: 1.25rem; border-top-right-radius: 1.25rem;">
+                <h5 class="mb-0 text-primary fw-semibold">Account Status</h5>
+            </div>
+            <div class="card-body px-4 py-4">
+                <div class="mb-3">
+                    <h6 class="text-muted text-uppercase small fw-semibold">Account Type</h6>
+                    <p class="text-dark mb-0">{{ account_type }}</p>
+                </div>
+                <div class="mb-3">
+                    <h6 class="text-muted text-uppercase small fw-semibold">Status</h6>
+                    <span class="badge bg-success">{{ status }}</span>
+                </div>
+                <div class="mb-3">
+                    <h6 class="text-muted text-uppercase small fw-semibold">Member Since</h6>
+                    <p class="text-dark mb-0">{{ member_since }}</p>
+                </div>
+                <div class="mb-0">
+                    <h6 class="text-muted text-uppercase small fw-semibold">Last Login</h6>
+                    <p class="text-dark mb-0">{{ last_login }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %} 

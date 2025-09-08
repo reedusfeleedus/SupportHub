@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block extra_imports %}
+<style>
+    .accordion-button:not(.collapsed) {
+        background-color: rgba(57, 17, 100, 0.1);
+        color: #391164;
+
+    }
+    .accordion-button:focus {
+        border-color: rgba(57, 17, 100, 0.25);
+        box-shadow: 0 0 0 0.25rem rgba(57, 17, 100, 0.25);
+
+    }
+    .faq-search {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+    }
+
+    .faq-search .form-control:focus {
+        border-color: rgba(57, 17, 100, 0.25);
+        box-shadow: 0 0 0 0.25rem rgba(57, 17, 100, 0.25);
+    }
+
+    .faq-category {
+    background-color: #0b063e; 
+    padding: 10px 15px; 
+    border-radius: 8px; 
+    margin-bottom: 15px; 
+    }
+
+    h3.faq-category-title {
+    color: #1818bc !important;
+    font-weight: bold;
+    }
+
+    .faq-header-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 12px; 
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px; 
+    margin: 0 auto 2rem;
+}
+
+</style>
+{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+    <h1 class="mb-4 text-center" style="color: #1818bc;">Frequently Asked Questions</h1>
+    
+    <div class="faq-search">
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Search FAQs..." aria-label="Search FAQs">
+            <button class="btn btn-primary" type="button">Search</button>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col text-center">
+            <div class="btn-group" role="group" aria-label="FAQ Categories">
+                <button type="button" class="btn btn-outline-secondary active" data-category="all">All</button>
+                <button type="button" class="btn btn-outline-secondary" data-category="accounts">Accounts</button>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="faq-category" data-category="accounts">
+        <h3 class="mb-4 text-right" style="color: #1818bc;">Account Management</h3>
+        <div class="accordion" id="accountAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="accountHeading1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accountCollapse1" aria-expanded="true" aria-controls="accountCollapse1">
+                        How do I reset my university account password?
+                    </button>
+                </h2>
+                <div id="accountCollapse1" class="accordion-collapse collapse show" aria-labelledby="accountHeading1" data-bs-parent="#accountAccordion">
+                    <div class="accordion-body">
+                        <p>You can reset your password through the university's self-service portal. Visit <strong>University Helpdesk</strong> and click on "Forgot Password." You will need to verify your identity using your registered email.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+    </div>
+    
+    <div class="alert alert-secondary mt-5">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+            <div>
+                <strong>Didn't find what you were looking for?</strong>
+                <p class="mb-0">Submit a support ticket or contact our helpdesk directly at <strong>testingteamsk@gmail.com</strong> .</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center my-5">  
+    <a href="{% url 'home' %}" class="btn btn-primary px-4 py-2" 
+       style="background-color: #1818bc; border: none; border-radius: 8px;">
+        Back to Home
+    </a>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const categoryButtons = document.querySelectorAll('.btn-group .btn-outline-secondary');
+    const faqCategories = document.querySelectorAll('.faq-category');
+
+    categoryButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            // Remove 'active' class from all buttons
+            categoryButtons.forEach(btn => btn.classList.remove("active"));
+            this.classList.add("active");
+
+            // Get the selected category
+            const selectedCategory = this.getAttribute("data-category");
+
+            // Show/hide FAQ categories
+            faqCategories.forEach(categoryDiv => {
+                if (selectedCategory === "all") {
+                    categoryDiv.style.display = "block"; 
+                } else if (categoryDiv.getAttribute("data-category") === selectedCategory) {
+                    categoryDiv.style.display = "block"; 
+                } else {
+                    categoryDiv.style.display = "none"; 
+                }
+            });
+        });
+    });
+    faqCategories.forEach(categoryDiv => categoryDiv.style.display = "block");
+});
+
+</script>
+{% endblock %}
