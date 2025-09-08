@@ -2,7 +2,9 @@
 
 A comprehensive ticketing system built with Django that handles customer support workflows through intelligent automation. Features AI-powered response generation, smart ticket routing, and multi-channel communication to streamline support operations.
 
-*University group project exploring modern web development practices and AI integration.*
+*University group project exploring modern web development practices and AI integration.*  
+
+<img width="1708" height="755" alt="uni site" src="https://github.com/user-attachments/assets/5ba0a6d7-ec93-4d4c-b0fb-fab0af34239e" />
 
 ## Key Features
 
